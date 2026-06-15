@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #01696f;
+    --color-primary-hover: #0c4e54;
+    --color-bg: #f7f6f2;
+    --color-surface: #f9f8f5;
+    --color-text: #28251d;
+    --color-text-muted: #7a7974;
+    --color-border: #d4d1ca;
+  }
+  .dark {
+    --color-bg: #171614;
+    --color-surface: #1c1b19;
+    --color-text: #cdccca;
+    --color-text-muted: #797876;
+    --color-border: #393836;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Satoshi", "Inter", sans-serif; background: var(--color-bg); color: var(--color-text); -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .btn-primary { @apply bg-[#01696f] hover:bg-[#0c4e54] text-white font-semibold px-5 py-2.5 rounded-xl transition-all duration-200 flex items-center gap-2; }
+  .btn-secondary { @apply border border-[#d4d1ca] dark:border-[#393836] hover:bg-[#f3f0ec] dark:hover:bg-[#22211f] font-medium px-5 py-2.5 rounded-xl transition-all duration-200; }
+  .card { @apply bg-white dark:bg-[#1c1b19] rounded-2xl border border-[#d4d1ca] dark:border-[#393836] shadow-sm hover:shadow-md transition-shadow duration-200; }
+  .input { @apply w-full px-4 py-3 rounded-xl border border-[#d4d1ca] dark:border-[#393836] bg-white dark:bg-[#1c1b19] focus:outline-none focus:ring-2 focus:ring-[#01696f] transition-all text-sm; }
+  .badge { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium; }
+  .skeleton { @apply bg-gradient-to-r from-[#f3f0ec] via-[#e6e4df] to-[#f3f0ec] dark:from-[#1c1b19] dark:via-[#2d2c2a] dark:to-[#1c1b19] animate-shimmer rounded-lg; background-size: 200% 100%; }
+  .glass { @apply bg-white/80 dark:bg-[#1c1b19]/80 backdrop-blur-md border border-white/20 dark:border-white/5; }
+}
